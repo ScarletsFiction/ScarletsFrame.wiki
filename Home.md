@@ -1,0 +1,3 @@
+Welcome to the ScarletsFrame wiki!
+
+We're still preparing...
