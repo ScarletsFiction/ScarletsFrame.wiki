@@ -8,6 +8,7 @@
     * [Repeated List](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
     * [Element Event](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
     * [Input Binding](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
+    * [Extend Class](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
   * [Component](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
   * [Namespace](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
     * [Export as Module](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
