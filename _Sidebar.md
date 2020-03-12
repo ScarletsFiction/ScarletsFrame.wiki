@@ -10,6 +10,8 @@
     * [Input Binding](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
     * [Extend Class](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
   * [Component](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
+    * [Reserved Element](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
+    * [Include external template](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
   * [Namespace](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
     * [Export as Module](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
   * [Router/Views](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
