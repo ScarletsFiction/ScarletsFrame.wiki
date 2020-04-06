@@ -199,7 +199,7 @@ myView.addRoute([
 
   // Route: inside of specified element selector
   {
-    // You can obtain username from routeFinish's event or myView.data
+    // You can obtain username from myView.data
     path:'/:username',
     url:'/home',
 
@@ -246,21 +246,27 @@ myView.goto('/user/home', <html-element>);
 ### Views event
 Here you can listen if any page was loaded, loading, or load error. 
 ```js
-myView.on('routeStart', function(current, target) {
-    console.log("Loading path to " + target);
-});
-myView.on('routeFinish', function(current, target) {
-    console.log("Navigated from " + current + " to " + target);
-});
-myView.on('routeCached', function(current, target) {
-    console.log("Using cached route to " + target);
-});
-myView.on('routeError', function(statusCode) {
+myView.on('start', function(current, target) {
+    console.log("Navigating from", current, "to", target);
+})
+.on('finish', function(current, target) {
+    console.log("Navigated from", current, "to", target);
+})
+.on('loading', function(current, totalDepth) {
+    console.log("Loading", current, "from", totalDepth);
+})
+.on('loaded', function(current, totalDepth) {
+    console.log("Loaded", current, "from", totalDepth);
+})
+.on('error', function(statusCode) {
     console.log("Navigation failed", statusCode);
 });
 
+// Handle domain crossing <a href>
+myView.onCrossing = console.warn;
+
 // To remove listener
-myView.off('routeError');
+myView.off('error');
 ```
 
 After/when these event you can obtain the route data by using:
