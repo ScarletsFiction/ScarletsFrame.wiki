@@ -4,7 +4,15 @@ You can download minified js from this repository or use this CDN link
 <script src='https://cdn.jsdelivr.net/npm/scarletsframe@latest/dist/scarletsframe.min.js'></script>
 ```
 
-By using that on your website, you're ready to go 🎉<br>
+By using that on your website,  `sf` will registered on global scope and you can also use `sf.dom` as jQuery alternative.
+```js
+window.$ = sf.dom;
+
+$(function(){
+    // you're ready to go 🎉
+});
+```
+
 Or maybe you want to start with a [template](https://github.com/StefansArya/scarletsframe-default) and the environment.
 
 ### Polyfill for older browser
