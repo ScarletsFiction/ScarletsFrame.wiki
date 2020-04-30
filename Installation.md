@@ -78,3 +78,7 @@ sf.model.for('things', (self, root) => {
   ...
 });
 ```
+
+## Note before the semantic versioning
+This framework still being developed and may have breaking changes before the release, make sure you specify the version instead using `latest`.<br>
+Please help the development of this framework >.<
