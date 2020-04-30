@@ -36,9 +36,11 @@ Below should also be wrapped inside `<sf-m>`.
 `func` is function name registered on your model/component scope.
 
 ```html
-<!-- Now replaced with below -->
 <a @click="func"></a>
 <a @mouseup.left="func"></a>
+
+<!-- You can also define the parameter -->
+<a @click="func('hello', event)"></a>
 
 <!-- With control button -->
 <a @mouseup.ctrl.left="func"></a>
