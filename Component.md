@@ -1,7 +1,9 @@
 ## Components
 Components feature is used when you want to create custom element or don't want to have shared model value for each component. Each component will have same structure but the value aren't shared on each element. When defining component name you must use `-` and word character.
 
-This is pretty similar with `sf.model`.
+#### You may like to see the [example](https://jsbin.com/guwevis/edit?html,js,console,output) first.
+
+The usage is pretty similar with `sf.model`.
 ```js
 sf.component('comp-name', function(self, root, $item){
     self.data = "text";
