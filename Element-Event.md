@@ -51,3 +51,5 @@ Almost all event are supported like keyup, mousedown, touchup, scroll, etc.
 |gesture|Trigger event when user doing 2 finger tap or CTRL + Click for rotate or scale behaviour|
 |dragmove|Trigger event when user doing 2 finger tap for move behaviour|
 |filedrop|Trigger event when file was dropped on the element|
+
+There are small [example](https://jsbin.com/jilivas/edit?html,js,output) for you to try.
