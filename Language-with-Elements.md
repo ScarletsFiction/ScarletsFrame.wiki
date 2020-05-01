@@ -1,3 +1,5 @@
+You want to see the [example](https://jsbin.com/delayeb/edit?html,js,output) first if this was your first time.
+
 ```html
 <!-- Put the language text on the HTML content -->
 <p sf-lang="my.test">Fallback text here</p>
