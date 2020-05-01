@@ -1,5 +1,8 @@
 Views is used when you want to load different template/page in current browser's tab. To initialize it you need to prepare the view element on the DOM, it also support lazy element that dynamically being loaded.
 
+You can see the [example here](https://1vbdh.csb.app/) and try inspect the elements. The example need few second to compile with parcel, because we need a server too so we can't use jsbin. Click [here](https://codesandbox.io/s/viewsrouter-example-1vbdh) if you want to see the source of the example.
+
+## Defining new view element
 The view name is optional, if you doesn't give name it will be your real URL path. Instead if you give it the view name, you will get hashtag with the view path.
 
 ```js
@@ -15,7 +18,7 @@ var myView = new sf.views('.my-selector', 'first');
 var viewOnly = new sf.views('.my-selector', false);
 ```
 
-### Specify routes
+### Specify routes for the view
 Before the view can being used, you must specify the available routes.
 
 ```js
