@@ -20,6 +20,8 @@ The mustache template will always synced with the model's `self.text`.
 </sf-m>
 ```
 
+If you're confused, you can try the [SharedModel](https://jsbin.com/xiyeron/edit?html,js,output), or [Binding](https://jsbin.com/wesayec/edit?html,js,output) example and do some experiment.
+
 #### Note:
  - **Shared Model**: All `sf-m` element with same name will use existing model and sync it's value on each `sf-m` element.
  - If you don't want to use shared model, the `sf.component` is your choice
