@@ -1,3 +1,5 @@
+This feature will significantly reduce rendering time of your large list, and improve overall performance of your application. If you have no idea, you can try [this example](https://playcode.io/224164?tabs=model.js&output).
+
 To activate virtual scroll mode on your list of element. You need to add `sf-virtual-list` on the parent element. But if you have dynamic/different row height, then you also need to add `sf-list-dynamic`.
 If you think you need to update the content on the bottom more early, you could reduce the bottom scroll bounding with `scroll-reduce-floor="112"` in pixels.
 
