@@ -1,6 +1,8 @@
 ## Bind input with model
 To enable two-way data binding with input element, you need to set `sf-bind` as element attribute that pointing your model property.
 
+#### You may like to see the [example](https://jsbin.com/toripov/edit?js,console,output) first
+
 Let's start by defining our model/component first
 ```js
 sf.model('example', function(self){
