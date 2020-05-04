@@ -22,4 +22,5 @@
     * [Using with Script](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Language-with-Script)
   * [DOM](https://github.com/ScarletsFiction/ScarletsFrame/wiki/DOM)
   * [Events](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
-  * [API](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
+  * [URL Request](https://github.com/ScarletsFiction/ScarletsFrame/wiki/URL-Request)
+    * [Simple API](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Simple-API)
