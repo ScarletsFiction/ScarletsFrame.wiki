@@ -1,5 +1,6 @@
 This feature will help load/obtain data from the server via HTTP request.
 
+## Basic usage
 ```js
 sf.request(method, url, data, options, callback);
 
@@ -10,6 +11,7 @@ sf.request('GET', 'http://example.com', function(data, statusCode){
 });
 ```
 
+### Parameter information
 |parameter|required|description|
 |---|---|---|
 |method|yes|This HTTP method must be specified with uppercase character like `GET`,`POST`,`DELETE`|
@@ -32,6 +34,7 @@ options = {
 }
 ```
 
+## Adding callback
 After you call `sf.request`, it will return `XMLHttpRequest` with additional function for you to add more callback.
 ```js
 sf.request('GET', 'http://example.com')
@@ -54,12 +57,37 @@ sf.request('GET', 'http://example.com')
   });
 ```
 
+## Aborting request
 To abort a request you can use `.abort()`.
 ```js
 var xhr = sf.request('GET', 'http://example.com');
 xhr.abort();
 ```
 
+## Global callback
+If you want to listen to any request error when using `sf.request` or `sf.API` you can add a callback function on:
+```js
+sf.request.onerror = function(xhr){}
+```
+
+For success callback also similar.
+```js
+sf.request.onsuccess = function(xhr){}
+```
+
+But if you want to listen only for some HTTP codes you can add it on:
+```js
+sf.request.statusCode = {
+  403:function(){
+    alert("Access forbidden");
+  },
+  500:function(){
+    alert("Internal server error");
+  }
+};
+```
+
+## Shortcut
 Similar to ajax, this framework give you some shortcut on `sf.dom`.
 
 ```js
