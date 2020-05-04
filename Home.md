@@ -6,6 +6,7 @@ We're still preparing...<br>
 - [List Swap](https://jsbin.com/wicunop/edit?js,console,output)
 - [Cards](https://jsbin.com/bicijol/edit?js,output)
 - [Control Style](https://jsbin.com/venipic/edit?html,js,output)
+- [One Array For All](https://jsbin.com/weyecin/edit?html,js,output)
 <!-- - [Todo Application](https://playcode.io/134963?tabs=console&model.js&output) -->
 
 ## Simple Example
