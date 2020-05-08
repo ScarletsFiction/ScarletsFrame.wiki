@@ -1,4 +1,4 @@
-Before the example, let's define our model first
+This is how we define callback on our model
 ```js
 sf.model('...', function(self){
     self.callMe = function(event){
@@ -43,6 +43,24 @@ once, prevent, stop, passive, capture are available
 ```
 
 Almost all event are supported like keyup, mousedown, touchup, scroll, etc.
+
+## PointerEvent
+|Key|name|
+|---|---|
+|1|Primary button (usually the left button)|
+|2|Secondary button (usually the right button)|
+|4|Auxilary button (usually the mouse wheel button or middle button)|
+|8|4th button (typically the "Browser Back" button)|
+|16|5th button (typically the "Browser Forward" button)|
+
+The pointer event is coming from pointerup, pointerdown, pointermove, etc.
+```html
+<!-- Right click but prevent context menu -->
+<a @pointerup.2.prevent="callMe"></a>
+
+<!-- Ctrl + Left click -->
+<a @pointerup.1.ctrl="callMe"></a>
+```
 
 ## Addional event
 |event|description|
