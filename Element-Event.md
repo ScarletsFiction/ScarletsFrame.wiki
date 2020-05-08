@@ -47,19 +47,19 @@ Almost all event are supported like keyup, mousedown, touchup, scroll, etc.
 ## PointerEvent
 |Key|name|
 |---|---|
-|1|Primary button (usually the left button)|
-|2|Secondary button (usually the right button)|
-|4|Auxilary button (usually the mouse wheel button or middle button)|
-|8|4th button (typically the "Browser Back" button)|
-|16|5th button (typically the "Browser Forward" button)|
+|left|Primary button (usually the left button)|
+|right|Secondary button (usually the right button)|
+|middle|Auxilary button (usually the mouse wheel button or middle button)|
+|4th|4th button (typically the "Browser Back" button)|
+|5th|5th button (typically the "Browser Forward" button)|
 
 The pointer event is coming from pointerup, pointerdown, pointermove, etc.
 ```html
 <!-- Right click but prevent context menu -->
-<a @pointerup.2.prevent="callMe"></a>
+<a @pointerup.right.prevent="callMe"></a>
 
 <!-- Ctrl + Left click -->
-<a @pointerup.1.ctrl="callMe"></a>
+<a @pointerup.left.ctrl="callMe"></a>
 ```
 
 ## Addional event
