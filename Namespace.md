@@ -51,6 +51,20 @@ Any component/model inside `<sf-space>` will running with that namespace.
 </sf-space>
 ```
 
+### Using component from namespace
+Because browser the custom element declaration is limited, every component constructor are saved on `window` even it's registered from different namespace. But single component constructor can be used to create the registered component from different namespace. For the example we already defined our `comp-name` in `myNamespace` and want to create component from executable mustache.
+
+```js
+<div sf-repeat-this="val in list">
+   {{@exec
+      var doing = "something";
+
+      // new <comp-name>(<item>, <sf.space>, asScope?)
+      @return new $CompName(val, myNamespace, true);
+   }}
+</div>
+```
+
 ### Destroy namespace
 To destroy an namespace index you just need to remove the element, but make sure that nothing are saved at global scope or somewhere to prevent memory leak.
 
