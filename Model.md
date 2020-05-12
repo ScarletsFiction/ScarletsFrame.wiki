@@ -1,6 +1,6 @@
 ## Initialize/Define Model
 ```js
-sf.model.for('something', function(self, other){
+sf.model('something', function(self, other){
     self.text = 'My Name';
 
     // Run something after this model was loaded on the DOM
@@ -50,7 +50,7 @@ After any element with `<sf-m>` tag was inserted into DOM, the model will have `
 </sf-m>
 ```
 ```js
-sf.model.for('test', function(self){
+sf.model('test', function(self){
     self.first = "first";
     self.second = "second";
 
@@ -109,7 +109,7 @@ For the example let's start with simple usage like:
  - Create `<br>` element
  - And output HTML without escaping
 ```js
-sf.model.for('something', function(self, other){
+sf.model('something', function(self, other){
     self.number = [1, 2, 3, 4, 5];
 });
 ```
