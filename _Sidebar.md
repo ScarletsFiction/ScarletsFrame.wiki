@@ -1,6 +1,7 @@
   * [Framework](https://github.com/ScarletsFiction/ScarletsFrame/wiki)
   * [Installation](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Installation)
     * [Build Configuration](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
+    * [Hot Reload](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
   * [Loader](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Loader)
   * [Model](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Model)
     * [Template Cheat Sheet](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Template-Cheat-Sheet)
@@ -24,3 +25,4 @@
   * [Events](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
   * [URL Request](https://github.com/ScarletsFiction/ScarletsFrame/wiki/URL-Request)
     * [Simple API](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Simple-API)
+  * [Window Extends](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
