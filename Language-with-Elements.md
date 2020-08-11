@@ -25,7 +25,7 @@ sf.model('...', function(self){
 sf.lang.add('...', {
     my:{
         test: "Henlo {text} here",
-        test_bold: "Henlo {text}, I'm [bold]",
+        test_bold: "Henlo {text}, I'm [b:bold] and [u:underlined {text}]",
     }
 });
 </script>
@@ -35,6 +35,10 @@ sf.lang.add('...', {
     <p sf-lang="my.test">Hello {{ text }} here</p>
 
     // Also combine with element
-    <p sf-lang="my.test_bold">Hello {{ text }}, I'm <b>bold</b></p>
+    <p sf-lang="my.test_bold">Hello {{ text }}, I'm <b>bold</b> and <u>underlined {{ text }}</u></p>
 </sf-m>
 ```
+
+Language can be:
+ - Combined with model => `{mustache}`
+ - Wrapped inside an element => `[element-tag:your text here]`
