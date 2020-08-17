@@ -17,7 +17,7 @@ $.fn.each = function(callback){
 };
 ```
 
-#### Callback when website's loaded
+#### Callback when website's completed
 To call a function when the websites's ready you can use similar technique too. Below will being called after `sf.loader` was finished loading and you can access all of your model/component.
 ```js
 $(function(){
@@ -25,7 +25,7 @@ $(function(){
 });
 ```
 
-#### Callback when website's ready
+#### Callback when website's loaded
 This will called once the document body was parsed, script on head was loaded by the browser, and before `$(func)` is called. It's located as a callback on `sf.loader`. 
 
 ```js
@@ -69,9 +69,11 @@ If you're using `sf.model` or `sf.component` then you will always find `$el` on 
 
 ```js
 sf.model('myModel', function(self){
-    self.$el('div#delete').remove();
-    // and also
-    self.$el[0].textContent = 'Change text content of a element';
+    self.init = function(){
+        self.$el('div#delete').remove();
+        // and also
+        self.$el[0].textContent = 'Change text content of a element';
+    }
 });
 ```
 
