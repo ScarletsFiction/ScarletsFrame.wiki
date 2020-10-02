@@ -28,5 +28,6 @@ We're still preparing...<br>
 Example with file and folder structure
  - Simple in [StackBlitz](https://stackblitz.com/edit/scarletsframe-simple?file=index.js) or with languages in [StackBlitz](https://stackblitz.com/edit/scarletsframe-simple-language?file=index.html)
  - With page routes in [Glitch](https://glitch.com/edit/#!/scarletsframe-default?path=src%2Fvw-myview%2Fexample.html%3A4%3A7) and hot reload in [CodeSandbox](https://codesandbox.io/s/scarletsframe-default-5wxo7?file=/src/vw-myview/example.js)
+ - Using TypeScript in [StackBlitz](https://stackblitz.com/edit/scarletsframe-small-typescript?file=Test.ts)
 
 Please help the development of this framework >.<
