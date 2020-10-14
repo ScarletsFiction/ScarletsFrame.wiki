@@ -1,4 +1,4 @@
-Any element with `sf-repeat-this` can be binded with the array or object state on the model. For the example, if you `push` or `splice` the array data, then the related element will also being modified. But it's not supported for direct change like `myArr[0] = "new data"` so you need to manually call `.refresh()`.
+Any element with `sf-each` can be binded with the array or object state on the model. For the example, if you `push` or `splice` the array data, then the related element will also being modified. But it's not supported for direct change like `myArr[0] = "new data"` so you need to manually call `.refresh()`.
 
 These function can be called after the array was binded with the element.
 ### Refresh the elements
@@ -66,9 +66,9 @@ sf.model.for('music.feedback', function(self, root){
 });
 ```
 
-All example below should be put inside element with `sf-repeat-this` attribute.
+All example below should be put inside element with `sf-each` attribute.
 ```html
-<div sf-repeat-this="x in reviews">
+<div sf-each="x in reviews">
    ...
 </div>
 ```
