@@ -61,13 +61,13 @@ Addional event: `taphold, gesture, dragmove, filedrop`
 
 ### Repeat element with array/object values
 ```html
-<div sf-repeat-this="val in list">
+<div sf-each="val in list">
     Hello {{ val }}
 </div>
 
 ---
 
-<div sf-repeat-this="key, val in obj">
+<div sf-each="key, val in obj">
     Object[{{ key }}] = {{ val }};
 </div>
 ```
