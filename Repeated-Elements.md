@@ -1,4 +1,11 @@
-Any element with `sf-each` can be binded with the array or object state on the model. For the example, if you `push` or `splice` the array data, then the related element will also being modified. But it's not supported for direct change like `myArr[0] = "new data"` so you need to manually call `.refresh()`.
+Any element with `sf-each` can be binded with the Array, Object, Map, or Set data type on the model.
+```html
+<my-elem sf-each="key,val in myMap">
+    ...
+</my-elem>
+```
+
+For the example for Array data type, if you `push` or `splice` the array data, then the related element will also being modified. But it's not supported for direct change like `myArr[0] = "new data"` so you need to manually call `.refresh()`. If you're moving the data into a new index/key you should call `.refresh()`.
 
 These function can be called after the array was binded with the element.
 ### Refresh the elements
@@ -35,11 +42,11 @@ And below are additional function
 
 ## An example of what you can do with a model
 ```js
-sf.model.for('music.feedback', function(self, root){
+sf.model('music.feedback', function(My, root){
     // For listening click event
-    self.delete = console.warn;
+    My.delete = console.warn;
 
-    self.reviews = [{
+    My.reviews = [{
         name:"Aliz Feriana",
         date:"7 January",
         rate:4,
@@ -47,7 +54,7 @@ sf.model.for('music.feedback', function(self, root){
     }];
 
     // Register event when 'reviews' was modified
-    self.on$reviews = {
+    My.on$reviews = {
         remove:function(elem, remove){
             $(elem).animateKey('bounceOutLeft', function(){
                 remove(); // Remove the element
@@ -60,13 +67,16 @@ sf.model.for('music.feedback', function(self, root){
         create:function(elem){}, // When new element are created
 
         // Only when using virtual scroll
+        nearFloor:function(){}, // Scroll almost reach the bottom
+        nearCeiling:function(){}, // Scroll almost reach the top
+
         hitFloor:function(){}, // Scroll hit to the bottom
         hitCeiling:function(){}, // Scroll hit to the top
     };
 });
 ```
 
-All example below should be put inside element with `sf-each` attribute.
+Let's assume all of the example below will be put inside element with `sf-each` attribute.
 ```html
 <div sf-each="x in reviews">
    ...
