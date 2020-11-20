@@ -16,7 +16,7 @@
   * [Namespace](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Namespace)
     * [Export as Module](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
   * [Router/Views](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Router-or-Views)
-    * [URL](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
+    * [URL](https://github.com/ScarletsFiction/ScarletsFrame/wiki/URL)
     * [Static Template](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
   * [Language](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Language)
     * [Using with Elements](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Language-with-Elements)
