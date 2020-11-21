@@ -44,3 +44,60 @@ sf.url.push();
 ```
 
 Using `sf.url.push` will add a new history on the browser, so user can go back to recent history with browser's back button. But using `sf.url.replace` will only replace the current URL history.
+
+## Event Listener
+You can also listen to URL changes when the URL was Replaced (with `sf.url.replace`) or Pushed (with `sf.url.push`). Usually `sf.views` will trigger this Event Listener feature automatically.
+
+### Add listener
+The available EventName: `path, query, routes, data`
+The available Options: `path`
+
+```js
+/* sf.url.on(EventName, Options, Callback) */
+
+// For example, we want to listen to GET query changes on the URL
+// http://localhost/main/path?search=myself
+sf.url.on('query', function(obj){
+    console.log(obj.search === "myself"); // true
+});
+
+// Or with an options, to trigger the callback on specific main URL path only
+sf.url.on('query', {path:'/main/path'}, function(obj){
+    console.log(obj.search === "myself"); // true
+});
+
+// You can also listen to an event once
+// The parameter is similar with sf.url.on(...)
+sf.url.once(...);
+```
+
+## Remove Listener
+To remove specific callback from the `sf.url`.
+
+```js
+sf.url.off(EventName, Callback);
+
+// To remove all listener from an event
+sf.url.off(Eventname);
+```
+
+Usually you must call this if you have registered the listener inside of `sf.component`.
+```js
+sf.component(..., function(My){
+    var MyListener;
+
+    // Register the event after this component was initialized
+    // You can also register before initialization by put it outside
+    // this function
+    My.init = function(){
+        sf.url.on('query', MyListener = function(){
+            ...
+        });
+    }
+
+    // Clear the event when this element is destroyed
+    My.destroy = function(){
+        sf.url.off('query', MyListener);
+    }
+});
+```
