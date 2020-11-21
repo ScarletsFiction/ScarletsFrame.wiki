@@ -71,7 +71,7 @@ sf.url.on('query', {path:'/main/path'}, function(obj){
 sf.url.once(...);
 ```
 
-## Remove Listener
+### Remove Listener
 To remove specific callback from the `sf.url`.
 
 ```js
