@@ -1,17 +1,21 @@
 ## Initialize/Define Model
 ```js
-sf.model('something', function(self, other){
-    self.text = 'My Name';
+// state   : use this to store your model data and make it reactive or exportable
+// require : use this to require/get other model/component stores in current namespace
+sf.model('something', function(state, require){
+    state.text = 'My Name';
 
     // Run something after this model was loaded on the DOM
-    self.init = function(){
-        // self.$el('.selector');
+    state.init = function(){
+        // state.$el('.selector');
     }
 });
 ```
 
+You can customise the `state` with other name like `My` or `Store` to make easy to write or make it more readable for you.
+
 Let's start with this simple element in the document body.<br>
-The mustache template will always synced with the model's `self.text`.
+The mustache template will always synced with the model's `state.text`.
 ```html
 <sf-m name="something">
     <span>{{ text }}</span>
@@ -25,8 +29,7 @@ If you're confused, you can try the [SharedModel](https://jsbin.com/xiyeron/edit
 #### Note:
  - **Shared Model**: All `sf-m` element with same name will use existing model and sync it's value on each `sf-m` element.
  - If you don't want to use shared model, the `sf.component` is your choice
- - The element with binded text shouldn't be replaced with another element because it will remove the binding feature.
- - The framework will not dive/parse into any custom element (element tag `with-dashes`), you should add `sf-parse` to the element attribute if you want it become part of current scope. Because the custom element can be an component too.
+ - The framework will not dive/parse into any custom element (element tag `with-dashes`), you should add `sf-parse` to the element attribute if you want it become part of current scope.
 
 ```html
 <sf-m>
@@ -39,7 +42,7 @@ If you're confused, you can try the [SharedModel](https://jsbin.com/xiyeron/edit
 ```
 
 ### Element collection
-After any element with `<sf-m>` tag was inserted into DOM, the model will have `$el` property that contains collection of `<sf-m>` elements. Component also have `$el` feature, but will always one element because it's not shared model.
+After any element with `<sf-m>` tag was inserted into DOM, the model will have `$el` property that contains collection of `<sf-m>` elements. Component also have `$el` property, it will always have one value if not being used as empty shell or shared with other component.
 ```html
 <sf-m name="test">
     <div>{{ first }}</div> | <div>{{ second }}</div>
@@ -50,17 +53,17 @@ After any element with `<sf-m>` tag was inserted into DOM, the model will have `
 </sf-m>
 ```
 ```js
-sf.model('test', function(self){
-    self.first = "first";
-    self.second = "second";
+sf.model('test', function(My){
+    My.first = "first";
+    My.second = "second";
 
     // This will be called everytime new sf-m element is created
-    self.init = function(){
+    My.init = function(){
         // Count of sf-m element
-        self.$el.length === 2;
+        My.$el.length === 2;
 
         // Count of div element
-        self.$el('div').length === 4;
+        My.$el('div').length === 4;
     }
 });
 ```
@@ -71,18 +74,19 @@ It's supposed to be used for defining safe HTML template inside an dynamic templ
 The enveloped template would looks like `{[ <div>HTML here, and also the {{ model.data }} too</div> ]}`
 
 ### Conditional template
-Make sure you write in ES5 because browser doesn't use transpiler.
+Make sure you write JS in the HTML template with ES5 because browser doesn't use transpiler.
 ```js
-sf.model('...', function(self){
-    self.view = undefined;
+sf.model('...', function(My){
+    My.view = undefined;
 
-    self.do = {stuff:function(){/* called, but do nothing for now */}};
-    self.finished = function(){
+    My.do = {stuff:function(){/* called, but do nothing for now */}};
+    My.finished = function(){
         console.log("You will see I will be called :)");
     }
 });
 ```
 
+Make sure you write JS in the HTML template with ES5 because older browser may not support some ES6 feature.
 Because `view` is `undefined`, below will run `do.stuff`, `finished`, and output enveloped template.
 ```html
 <div>
@@ -109,10 +113,12 @@ For the example let's start with simple usage like:
  - Create `<br>` element
  - And output HTML without escaping
 ```js
-sf.model('something', function(self, other){
-    self.number = [1, 2, 3, 4, 5];
+sf.model('something', function(state, require){
+    state.number = [1, 2, 3, 4, 5];
 });
 ```
+
+Make sure you write JS in the HTML template with ES5 because older browser may not support some ES6 feature.
 ```html
 <sf-m name="something">
     <span>
@@ -127,7 +133,7 @@ sf.model('something', function(self, other){
         // Below will displaying the data without escaping the html
         // Always make sure you have secured the output
         // And maybe escaping HTML tags before returning
-        @return '<b>' + number.join(',') + '</b>';
+        return '<b>' + number.join(',') + '</b>';
     }}
     </span>
 </sf-m>
