@@ -1,6 +1,7 @@
 Welcome to the ScarletsFrame wiki!
 
 We're still preparing...<br>
+If something was not working or you're confused with something, feel free to open new discussion.
 
 ### Advanced Example
 - [List Swap](https://jsbin.com/wicunop/edit?js,console,output)
