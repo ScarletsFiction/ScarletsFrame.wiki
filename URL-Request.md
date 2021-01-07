@@ -2,13 +2,19 @@ This feature will help load/obtain data from the server via HTTP request.
 
 ## Basic usage
 ```js
-sf.request(method, url, data, options, callback);
+sf.request(method, url, data, options) /* .then(...).catch(...).finally(...) */ ;
 
 // Parameter 3,4,5 are optional
 // And you can pass the callback from parameter 3 or 4 too
-sf.request('GET', 'http://example.com', function(data, statusCode){
+sf.request('GET', 'http://example.com').then(function(data, statusCode){
   // ...
 });
+
+// You can also use await too and also shortcut from sf.dom
+var $ = sf.dom;
+async function(){
+  let responseJSON = await $.getJSON('url', {data});
+}
 ```
 
 ### Parameter information
@@ -25,6 +31,7 @@ The available options are:
 options = {
    sendType:'JSON',    // Send data with application/json Content-Type
    receiveType:'JSON', // Automatically parse server response with JSON.parse
+   // responseType:"arraybuffer", // receiveType should be set to undefined to use this
    beforeOpen:function(xhr){
       // Callback before XMLHttpRequest is being opened
    },
@@ -35,7 +42,8 @@ options = {
 ```
 
 ## Adding callback
-After you call `sf.request`, it will return `XMLHttpRequest` with additional function for you to add more callback.
+After you call `sf.request`, it will return `XMLHttpRequest` with additional function for you to add more callback.<br>
+You can use `then, catch, finally` instead of `done, fail, always`
 ```js
 sf.request('GET', 'http://example.com')
   .done(function(data, statusCode){
