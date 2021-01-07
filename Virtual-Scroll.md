@@ -4,13 +4,16 @@ To activate virtual scroll mode on your list of element. You need to add `sf-vir
 If you think you need to update the content on the bottom more early, you could reduce the bottom scroll bounding with `scroll-reduce-floor="112"` in pixels.
 
 ```js
-sf.model('example', function(self){
-    self.list = [{text:'Hello'}, {text:'world'}, ...];
+sf.model('example', function(My){
+    My.list = [{text:'Hello'}, {text:'world'}, ...];
 });
 ```
+
+If your list have dynamic item size you should use `sf-list-dynamic`.<br>
+But if your item size have exact same size you don't need to use `sf-list-dynamic`.
 ```html
-<ul class='sf-virtual-list sf-list-dynamic'>
-    <li sf-repeat-this="x in list">
+<ul class="sf-virtual-list sf-list-dynamic">
+    <li sf-each="x in list">
         <label>{{x.text}</label>
     </li>
 </ul>
@@ -26,15 +29,3 @@ Virtual Scroll enabled list will have `$virtual` on the array. With above exampl
 |scrollTo|(index)|Instantly scroll to element on that index|
 |refresh|()|Recalculate scroll bounding|
 |offsetTo|(index)|Get an offset that can be used for `scrollTop`. Only available on static element height|
-
-<!--
-### Obtain all DOM elements
-Elements on the virtual DOM will be combined with visible DOM element and return array of element that have the same index with the actual data.
-```js
-// This will return the parent of the list element
-var elements = test.list1.$virtual.elements();
-
-var $elem = $(elements);
-$elem.find('.something');
-```
--->
