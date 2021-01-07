@@ -1,5 +1,7 @@
 This feature is similar to jQuery, built for performance, minimal size, and internal framework feature. If you want to use bootstrap script then you need to use bootstrap-native.
 
+You can read jQuery's [cheatsheet](https://htmlcheatsheet.com/jquery/) for using this, but `sf.dom` may not support some feature yet.
+
 ## Polyfill
 jQuery may have different API for different version, so you need to polyfill some of them with similar technique to let you feels like at home.
 
@@ -78,5 +80,3 @@ sf.model('myModel', function(My){
 ```
 
 When you're using component, `My.$el` will only have single element. But when you're using model, it may contain every element that using that model.
-
-You can read jQuery's [cheatsheet](https://htmlcheatsheet.com/jquery/) for using this, but `sf.dom` may not support some feature yet.
