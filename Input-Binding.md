@@ -5,11 +5,11 @@ To enable two-way data binding with input element, you need to set `sf-bind` as 
 
 Let's start by defining our model/component first
 ```js
-sf.model('example', function(self){
+sf.model('example', function(My){
     // Any input on element will update this content and the binded view
-    self.myInput = 0;
-    self.myText = '';
-    self.myRadio = 'radio2';
+    My.myInput = 0;
+    My.myText = '';
+    My.myRadio = 'radio2';
 });
 ```
 
@@ -34,9 +34,9 @@ When you need to obtain multiple value for `checkbox` or `select`, your property
      <option value="3">Select 3</option>
 </select>
 
-<!-- Maybe using sf-repeat-this for the options? -->
+<!-- Maybe using sf-each for the options? -->
 <select sf-bind="selectInput" multiple>
-     <option value="{{ x.val }}" sf-repeat-this="x in selectData">
+     <option value="{{ x.val }}" sf-each="x in selectData">
         {{ x.text }}
      </option>
 </select>
@@ -59,7 +59,7 @@ To enable one-way data binding with input element, you need to define model prop
 <!-- You can also add prefixed value -->
 <input value="It's {{ myInput }}" type="text" />
 
-<!-- When binding to `class` attribute you need to use `:class` -->
+<!-- When binding to `img` attribute you need to use `:src` to avoid the browser process it first -->
 <span :class="icon-{{myInput || 'nothing'}}" style="font-size: {{myInput}}" />
 ```
 
@@ -71,7 +71,8 @@ Useful if you want to process any changes, from the views or from the model.<br>
 Returned value will assigned as new value.
 
 ```js
-self.on$myInput = function(oldValue, newValue, isM2V){
+My.on$myInput = function(newValue, isM2V){
+   // My.myInput still have the old value
    if(isM2V)
       console.log("Model value was changed, and going to modify related element");
    else
@@ -85,7 +86,7 @@ self.on$myInput = function(oldValue, newValue, isM2V){
 This will triggered if any script is modifying `myInput` value on the model scope.<br>
 **Returned value will only change related elements's value**
 ```js
-self.m2v$myInput = function(oldValue, newValue){
+My.m2v$myInput = function(newValue){
     // Format the currency only on the elements
     // But model value will always === newValue
     return formatCurrency(newValue);
@@ -96,10 +97,11 @@ self.m2v$myInput = function(oldValue, newValue){
 This will triggered on change/input event.<br>
 **Returned value will be assigned as new value for other binded input/views and model's property value.**
 ```js
-self.v2m$myInput = function(oldValue, newValue){
-    console.log("Value will be reverted in 3s to oldValue");
+My.v2m$myInput = function(newValue){
+    var oldValue = My.myInput;
+    console.log("Value will be reverted in 3s to old value");
     setTimeout(function(){
-        self.myInput = oldValue;
+        My.myInput = oldValue;
     }, 3000);
 }
 ```
