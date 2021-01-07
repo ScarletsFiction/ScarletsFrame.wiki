@@ -18,16 +18,16 @@ var myNamespace = new sf.space('my-namespace', {
 You can use that `myNamespace` variable for creating new model/component.
 
 ```js
-myNamespace.model('theModel', function(self, root){
+myNamespace.model('theModel', function(My, root){
     // Just like sf.model()
 });
 
-myNamespace.component('comp-name', function(self, root, $item){
+myNamespace.component('comp-name', function(My, root, $item){
     // Just like sf.component()
 });
 
 // Write component HTML here, maybe..
-myNamespace.component('comp-name', '<html>') // Just like sf.component.html()
+myNamespace.component('comp-name', '<div>...</div>') // Just like sf.component.html()
 ```
 
 ### Create/Obtain different scope for the namespace
@@ -55,7 +55,7 @@ Any component/model inside `<sf-space>` will running with that namespace.
 Because browser the custom element declaration is limited, every component constructor are saved on `window` even it's registered from different namespace. But single component constructor can be used to create the registered component from different namespace. For the example we already defined our `comp-name` in `myNamespace` and want to create component from executable mustache.
 
 ```js
-<div sf-repeat-this="val in list">
+<div sf-each="val in list">
    {{@exec
       var doing = "something";
 
