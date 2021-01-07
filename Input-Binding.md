@@ -99,6 +99,7 @@ This will triggered on change/input event.<br>
 ```js
 My.v2m$myInput = function(newValue){
     var oldValue = My.myInput;
+
     console.log("Value will be reverted in 3s to old value");
     setTimeout(function(){
         My.myInput = oldValue;
