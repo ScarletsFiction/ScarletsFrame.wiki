@@ -2,12 +2,13 @@ This part will give you simple example about how to implement template.
 
 ### Create your model first with javascript
 ```js
-sf.model('modelName', function(self){
+// First parameter can be used as state/store that can be reactive
+sf.model('modelName', function(My){
     // Write model property here
-    self.hello = "world";
-    self.func = console.warn;
-    self.list = [1, 2, 3];
-    self.obj = {a:1, b:2, c:3};
+    My.hello = "world";
+    My.func = console.warn;
+    My.list = [1, 2, 3];
+    My.obj = {a:1, b:2, c:3};
 });
 ```
 
@@ -91,8 +92,8 @@ But for more complex usage, we can use full JavaScript with enveloped template:
     {[ {{ escapedHTML}} ]}
 
     /* Not escaped HTML (use carefully and avoid XSS!)
-       this can be used with HTMLElement instead of string */
-    @return realHTML;
+       you can also return HTMLElement instead of string */
+    return realHTML;
 }}
 </div>
 ```
