@@ -5,21 +5,21 @@ Components feature is used when you want to create custom element or don't want 
 
 The usage is pretty similar with `sf.model`.
 ```js
-sf.component('comp-name', function(self, root, $item){
-    self.data = "text";
+sf.component('comp-name', function(My, root, $item){
+    My.data = "text";
 
     // If you're using sf-repeat-this for this component
     // `$item` will have your item value instead of undefined
 
-    // self.$el[0] <-- Contain the current element
-    // self.$el('selector') <-- Shortcut to self.$el.find()
+    // My.$el[0] <-- Contain the current element
+    // My.$el('selector') <-- Shortcut to My.$el.find()
     // $('model-name') <-- Get another element from DOM include this
 
-    self.init = function(){
+    My.init = function(){
         // When element was initialized
     }
 
-    self.destroy = function(){
+    My.destroy = function(){
         // When element was removed from DOM
         // This have an delay ~0.5s before being called
     }
@@ -52,6 +52,9 @@ Or you can create new component from the JavaScript like below.
 ```js
 var myElement = new $CompName($item = undefined);
 document.body.appendChild(myElement);
+
+// You can access the model with
+var model = myElement.model;
 ```
 
 `myElement` will be HTMLElement and you can also access the model scope with `myElement.model`.
