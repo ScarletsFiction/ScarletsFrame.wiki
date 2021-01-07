@@ -68,15 +68,15 @@ The `duration` is in seconds (numeric) and also can be the `callback` if you pas
 If you're using `sf.model` or `sf.component` then you will always find `$el` on that scope and you can just call it like you're using `$(...)`.
 
 ```js
-sf.model('myModel', function(self){
-    self.init = function(){
-        self.$el('div#delete').remove();
+sf.model('myModel', function(My){
+    My.init = function(){
+        My.$el('div#delete').remove();
         // and also
-        self.$el[0].textContent = 'Change text content of a element';
+        My.$el[0].textContent = 'Change text content of a element';
     }
 });
 ```
 
-When you're using component, `self.$el` will only have single element. But when you're using model, it may contain every element that using that model.
+When you're using component, `My.$el` will only have single element. But when you're using model, it may contain every element that using that model.
 
 You can read jQuery's [cheatsheet](https://htmlcheatsheet.com/jquery/) for using this, but `sf.dom` may not support some feature yet.
