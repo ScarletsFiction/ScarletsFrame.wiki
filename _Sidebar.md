@@ -1,7 +1,7 @@
   * [Framework](https://github.com/ScarletsFiction/ScarletsFrame/wiki)
   * [Installation](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Installation)
-    * [Build Configuration](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
-    * [Hot Reload](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
+    * Build Configuration
+    * Hot Reload
   * [Loader](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Loader)
   * [Model](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Model)
     * [Template Cheat Sheet](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Template-Cheat-Sheet)
@@ -11,18 +11,19 @@
     * [Input Binding](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Input-Binding)
     * [Extend Class](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Extend-Class)
   * [Component](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Component)
-    * [Reserved Element](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
-    * [Include external template](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
+    * Reserved Element
+    * Empty Shell
+    * Include external template
   * [Namespace](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Namespace)
-    * [Export as Module](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
+    * Export as Module
   * [Router/Views](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Router-or-Views)
     * [URL](https://github.com/ScarletsFiction/ScarletsFrame/wiki/URL)
-    * [Static Template](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
+    * Static Template
   * [Language](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Language)
     * [Using with Elements](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Language-with-Elements)
     * [Using with Script](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Language-with-Script)
   * [DOM](https://github.com/ScarletsFiction/ScarletsFrame/wiki/DOM)
-  * [Events](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
+  * Events
   * [URL Request](https://github.com/ScarletsFiction/ScarletsFrame/wiki/URL-Request)
     * [Simple API](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Simple-API)
-  * [Window Extends](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Old-Documentation)
+  * Window Extends
