@@ -20,7 +20,7 @@ sf.model('...', function(My){
 });
 ```
 
-And you can register any element for listening to an event by adding attribute with `@` and the event name, that pointing to function name.
+You can register any element for listening to an event by adding attribute with `@` and the event name, that pointing to function name. Almost all event are supported like keyup, mousedown, touchup, scroll, etc.
 ```html
 <a @click="callMe"></a>
 <a @mouseup.left="callMe"></a>
@@ -35,14 +35,21 @@ And you can register any element for listening to an event by adding attribute w
 <input type="text" @keyup.ctrl.Enter="callMe"/>
 <input type="text" @keyup.ArrowUp.once="callMe"/> 
 
-once, prevent, stop, passive, capture are available
-
 <!-- Letters are case sensitive -->
 <input type="text" @keyup.Z="callMe"/> UpperCase `Z`
 <input type="text" @keyup.z="callMe"/> LowerCase `z`
 ```
 
-Almost all event are supported like keyup, mousedown, touchup, scroll, etc.
+Available options for the events
+
+|Options|Description|
+|---|---|
+|once|Call the function only once|
+|prevent|Prevent default behaviour of the browser|
+|stop|Stop the event from bubbling up the DOM tree|
+|stopAll|Stop other event on current element or bubbling up the DOM tree after the event was triggered|
+|passive|Use this to improve performance for scrolling event, but you can't call `.preventDefault`|
+|capture|Opposite of bubbling up, this event will be triggered when event start from top of element|
 
 ## PointerEvent
 |Key|name|
@@ -57,6 +64,7 @@ The pointer event is coming from pointerup, pointerdown, pointermove, etc.
 ```html
 <!-- Right click but prevent context menu -->
 <a @pointerup.right.prevent="callMe"></a>
+<a @contextmenu.prevent="callMe"></a>
 
 <!-- Ctrl + Left click -->
 <a @pointerup.left.ctrl="callMe"></a>
