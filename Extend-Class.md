@@ -4,7 +4,7 @@ First you must define your class before initializing the model
 ```js
 class MyClass{
     // This will be called when the model scope was initialized
-    // and before calling `self.init`
+    // and before calling `My.init`
     static construct(){
         // this.abc === 1
         this.hello = 2;
@@ -29,16 +29,16 @@ MyClass.prototype.method = function(number){
 
 Define an model while extending our class.
 ```js
-sf.model('something', {extend: MyClass}, function(self){
-    self.abc = 1;
+sf.model('something', {extend: MyClass}, function(My){
+    My.abc = 1;
 
     // Called after static construct on the class
-    self.init = function(){
-        // self.hello === 2
-        self.method();
+    My.init = function(){
+        // My.hello === 2
+        My.method();
     }
 
-    self.method = function(){
+    My.method = function(){
         console.log("2");
 
         // You can also call method from the class with similar name
