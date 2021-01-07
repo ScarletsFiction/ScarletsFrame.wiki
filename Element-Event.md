@@ -1,19 +1,19 @@
 This is how we define callback on our model
 ```js
-sf.model('...', function(self){
-    self.callMe = function(event){
+sf.model('...', function(My){
+    My.callMe = function(event){
         console.warn(arguments);
 
         // this == Related element
         // arguments[0] == Event
-        // arguments[1] == self
+        // arguments[1] == My
 
         /* When using sf-repeat-this element (RepetedElement feature) */
         // arguments[1] == item value
-        // arguments[2] == self (model scope)
+        // arguments[2] == My (model scope)
     }
 
-    self.callMeArguments = function(text, ev){
+    My.callMeArguments = function(text, ev){
         // arguments[0] == 'hello'
         // arguments[1] == Event
     }
