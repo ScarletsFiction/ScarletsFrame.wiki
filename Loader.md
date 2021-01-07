@@ -1,7 +1,4 @@
-This framework have assets loader that work for online website.<br>
-If you're creating offline project I recommend not using this..
-
-## Online Assets Loader
+## Assets Loader
 When you have a website that depend on many library usually it would take long time to loading important assets for new user, and immediately they will start thinking "What is this website doing now?".
 
 That's why you need to design your own loading overlay for your site, and this feature will tell you how much assets left or downloaded so you can make a progress bar.
