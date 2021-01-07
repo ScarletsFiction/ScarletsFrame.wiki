@@ -7,9 +7,11 @@ Any element with `sf-each` can be binded with the Array, Object, Map, or Set dat
 
 For the example for Array data type, if you `push` or `splice` the array data, then the related element will also being modified. But it's not supported for direct change like `myArr[0] = "new data"` so you need to manually call `.refresh()`. If you're moving the data into a new index/key you should call `.refresh()`.
 
-These function can be called after the array was binded with the element.
+These function can be called after the model was initialized.
+You can add `.init = function(){...}` for using the reactive array manipulation feature.
+
 ### Refresh the elements
-If you have set new item into the array index (`myArray[0] = {...}`) then you need to refresh the list so it can rebuild the element for the object. The parameter are optional
+If you have set new item into the array index (`myArray[0] = {...}`) then you need to refresh the list so it can rebuild the element for the object. The parameter are optional. But if you have use `push, splice, shift, ...` you don't need to call `.refresh`.
 ```js
 myArray.refresh(index = 0, length = 1);
 ```
@@ -20,7 +22,10 @@ Get the DOM element of the selected index, the index should be a number.
 myArray.getElement(index);
 
 // You can also use the value instead, if it's array of object
-myArray.getElement(arr[0]);
+myArray.getElement(myArray[0]);
+
+// Or query the elements inside the array
+myArray.$el('.class');
 ```
 
 Above function can be used for Repeated list with Array or Object data type.
@@ -35,10 +40,11 @@ And below are additional function
 |move| (fromIndex, toIndex[, length]) | Move some array value and the related element without rebuild the element nodes.|
 
 ## Additional function for Object only
+You will need to use global `sf.add` and `sf.delete`.
 |function|arguments|description|
 |---|---|---|
-|add| (propertyName, value) | Insert new property with value |
-|delete| (propertyName) | Delete property from object |
+|sf.add| (propertyName, value) | Insert new property with value |
+|sf.delete| (propertyName) | Delete property from object |
 
 ## An example of what you can do with a model
 ```js
@@ -103,7 +109,8 @@ Let's assume all of the example below will be put inside element with `sf-each` 
 ```
 
 ## Using event listener inside repeated element
-It's easy.. You can put @event anywhere as element attribute. But **not in enveloped template** `{[ ... ]}` 😅.
+It's easy.. You can put `@event` anywhere as element attribute.<br>
+**But currently it wouldn't work inside of enveloped template** `{[ ... ]}` 😅.
 ```html
 <a @click="delete" style="cursor:pointer">Delete</a>
 ```
