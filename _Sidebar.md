@@ -14,8 +14,7 @@
     * Reserved Element
     * Empty Shell
     * Include external template
-  * [Namespace](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Namespace)
-    * Export as Module
+  * [Space](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Space)
   * [Views (Router)](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Router-or-Views)
     * [URL](https://github.com/ScarletsFiction/ScarletsFrame/wiki/URL)
     * Static Template
