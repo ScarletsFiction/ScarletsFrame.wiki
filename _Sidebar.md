@@ -16,13 +16,13 @@
     * Include external template
   * [Namespace](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Namespace)
     * Export as Module
-  * [Router/Views](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Router-or-Views)
+  * [Views (Router)](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Router-or-Views)
     * [URL](https://github.com/ScarletsFiction/ScarletsFrame/wiki/URL)
     * Static Template
   * [Language](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Language)
     * [Using with Elements](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Language-with-Elements)
     * [Using with Script](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Language-with-Script)
-  * [DOM](https://github.com/ScarletsFiction/ScarletsFrame/wiki/DOM)
+  * [DOM Helper](https://github.com/ScarletsFiction/ScarletsFrame/wiki/DOM)
   * Events
   * [URL Request](https://github.com/ScarletsFiction/ScarletsFrame/wiki/URL-Request)
     * [Simple API](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Simple-API)
