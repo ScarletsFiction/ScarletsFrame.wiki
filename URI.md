@@ -1,8 +1,8 @@
 This feature will help you to obtaining data from the URL and also push/replace the current URL.<br>
-Usually `sf.url` will be together with `sf.views` for page routing. But you can also trigger `sf.url` manually.
+Usually `sf.URI` will be together with `sf.Views` for page routing. But you can also trigger `sf.URI` manually.
 
 ## Obtaining URL data
-`sf.url` has some properties that would be changed everytime `sf.views` doing a page routing.
+`sf.URI` has some properties that would be changed everytime `sf.Views` doing a page routing.
 
 ```js
 /* For the example for current URL: 
@@ -10,10 +10,10 @@ Usually `sf.url` will be together with `sf.views` for page routing. But you can 
  */
 
 // Trigger the parser manually
-sf.url.parse(); // No parameter
+sf.URI.parse(); // No parameter
 
-// The properties on sf.url will automatically updated
-sf.url == {
+// The properties on sf.URI will automatically updated
+sf.URI == {
     path:   "/my/path",         // Main URL path
     routes: {myview:"/route1"}, // Hash routes
     data:   ["an", "array"],    // Data on the URL
@@ -22,63 +22,63 @@ sf.url == {
 
 // You can also pass String parameter of URL to parse
 // and obtain the Object without modifying sf.url's properties
-sf.url.parse("http://url/here"); // String parameter
+sf.URI.parse("http://url/here"); // String parameter
 ```
 
-## Push or Replace URL
-You can freely modify the properties of `path, routes, data, query` on `sf.url`. When modifying, the URL on the browser's address will not immediately updated and you should trigger push/replace manually.
+## Push or Replace the browser's URL
+You can freely modify the properties of `path, routes, data, query` on `sf.URI`. When modifying, the URI on the browser's address will not immediately updated and you should trigger push/replace manually.
 
 ```js
 /* Example of current URL: http://localhost/paths */
-// sf.url.path == "/paths"
+// sf.URI.path == "/paths"
 
 // Prepare our URL data
-sf.url.path = "/new/path";
-sf.url.query = {search:"myself"};
+sf.URI.path = "/new/path";
+sf.URI.query = {search:"myself"};
 
 // Replace current URL
-sf.url.replace();
+sf.URI.replace();
 
 // Or Push from the current URL
-sf.url.push();
+sf.URI.push();
 ```
 
-Using `sf.url.push` will add a new history on the browser, so user can go back to recent history with browser's back button. But using `sf.url.replace` will only replace the current URL history.
+Using `sf.URI.push` will add a new history on the browser, so user can go back to recent history with browser's back button. But using `sf.URI.replace` will only replace the current URL history.
 
 ## Event Listener
-You can also listen to URL changes when the URL was Replaced (with `sf.url.replace`) or Pushed (with `sf.url.push`). Usually `sf.views` will trigger this Event Listener feature automatically.
+You can also listen to URL changes when the URL was Replaced (with `sf.URI.replace`) or Pushed (with `sf.URI.push`). Usually `sf.Views` will trigger this Event Listener feature automatically.
 
 ### Add listener
 The available EventName: `path, query, routes, data`
 The available Options: `path`
 
 ```js
-/* sf.url.on(EventName, Options, Callback) */
+/* sf.URI.on(EventName, Options, Callback) */
 
 // For example, we want to listen to GET query changes on the URL
 // http://localhost/main/path?search=myself
-sf.url.on('query', function(obj){
+sf.URI.on('query', function(obj){
     console.log(obj.search === "myself"); // true
 });
 
 // Or with an options, to trigger the callback on specific main URL path only
-sf.url.on('query', {path:'/main/path'}, function(obj){
+sf.URI.on('query', {path:'/main/path'}, function(obj){
     console.log(obj.search === "myself"); // true
 });
 
 // You can also listen to an event once
-// The parameter is similar with sf.url.on(...)
-sf.url.once(...);
+// The parameter is similar with sf.URI.on(...)
+sf.URI.once(...);
 ```
 
 ### Remove Listener
-To remove specific callback from the `sf.url`.
+To remove specific callback from the `sf.URI`.
 
 ```js
-sf.url.off(EventName, Callback);
+sf.URI.off(EventName, Callback);
 
 // To remove all listener from an event
-sf.url.off(Eventname);
+sf.URI.off(Eventname);
 ```
 
 Usually you must call this if you have registered the listener inside of `sf.component`.
@@ -90,14 +90,14 @@ sf.component(..., function(My){
     // You can also register before initialization by put it outside
     // this function
     My.init = function(){
-        sf.url.on('query', MyListener = function(){
+        sf.URI.on('query', MyListener = function(){
             ...
         });
     }
 
     // Clear the event when this element is destroyed
     My.destroy = function(){
-        sf.url.off('query', MyListener);
+        sf.URI.off('query', MyListener);
     }
 });
 ```
