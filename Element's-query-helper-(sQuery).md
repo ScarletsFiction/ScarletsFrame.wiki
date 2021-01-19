@@ -1,7 +1,7 @@
 This feature is similar to jQuery, built as part of this framework feature. Have better performance and more smaller size.
-You can read jQuery's [cheatsheet](https://htmlcheatsheet.com/jquery/) for using this, dQuery may not support some jQuery's feature because this is not supposed to replace jQuery.
+You can read jQuery's [cheatsheet](https://htmlcheatsheet.com/jquery/) for using this, sQuery may not support some jQuery's feature because this is not supposed to fully replace jQuery.
 
-You can also find dQuery inside of any model/component after it's initialized.
+You can also find sQuery inside of any model/component after it's initialized.
 ```js
 sf.model('test', function(My){
     My.init = function(){
@@ -60,7 +60,7 @@ $(document).once('load', function(){
 ```
 
 ## Call animation with keyframe name
-dQuery also has `animateKey` for trigger your CSS animation keyframe.
+sQuery also has `animateKey` for trigger your CSS animation keyframe.
 
 ```js
 $('.element').animateKey(name, duration, callback);
