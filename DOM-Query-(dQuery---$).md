@@ -1,12 +1,24 @@
-This feature is similar to jQuery, built for performance, minimal size, and internal framework feature. If you want to use bootstrap script then you need to use bootstrap-native.
+This feature is similar to jQuery, built as part of this framework feature. Have better performance and more smaller size.
+You can read jQuery's [cheatsheet](https://htmlcheatsheet.com/jquery/) for using this, dQuery may not support some jQuery's feature because this is not supposed to replace jQuery.
 
-You can read jQuery's [cheatsheet](https://htmlcheatsheet.com/jquery/) for using this, but `sf.dom` may not support some feature yet.
+You can also find dQuery inside of any model/component after it's initialized.
+```js
+sf.model('test', function(My){
+    My.init = function(){
+        My.$el('.class').addClass('hello-world');
+        // or directly access the HTMLElement of the first index
+        My.$el[0].textContent = 'Change text content of a element';
+    }
+});
+```
+
+When you're using component, `My.$el` will only have single element. But when you're using model, it may contain every element that using that model.
 
 ## Polyfill
 jQuery may have different API for different version, so you need to polyfill some of them with similar technique to let you feels like at home.
 
 ```js
-var jQuery = $ = sf.dom;
+var jQuery = $ = sf.$;
 $.extend = Object.assign;
 $.isFunction = function(t){return t && t.constructor === Function};
 $.isPlainObject = function(obj){return obj && obj.constructor === Object};
@@ -48,7 +60,7 @@ $(document).once('load', function(){
 ```
 
 ## Call animation with keyframe name
-`sf.dom` also has `animateKey` for trigger your CSS animation keyframe.
+dQuery also has `animateKey` for trigger your CSS animation keyframe.
 
 ```js
 $('.element').animateKey(name, duration, callback);
@@ -65,18 +77,3 @@ The `duration` is in seconds (numeric) and also can be the `callback` if you pas
 | visible | Does the element should be visible before animation start? |
 | iteration | [Number of times for the animation cycles](https://developer.mozilla.org/en-US/docs/Web/CSS/animation-iteration-count) |
 | direction | [Set the animation to play backward or forward](https://developer.mozilla.org/en-US/docs/Web/CSS/animation-direction) |
-
-## Note
-If you're using `sf.model` or `sf.component` then you will always find `$el` on that scope and you can just call it like you're using `$(...)`.
-
-```js
-sf.model('myModel', function(My){
-    My.init = function(){
-        My.$el('div#delete').remove();
-        // and also
-        My.$el[0].textContent = 'Change text content of a element';
-    }
-});
-```
-
-When you're using component, `My.$el` will only have single element. But when you're using model, it may contain every element that using that model.
