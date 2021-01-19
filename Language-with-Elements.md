@@ -12,7 +12,7 @@ You want to see the [example](https://jsbin.com/delayeb/edit?html,js,output) fir
 When using this library for every element, you should manually initialize it for your `document.body` or specific dynamic element.
 
 ```js
-sf.lang(document.body);
+sf.language.init(document.body);
 ```
 
 ### Combine with mustache template or other element
@@ -22,7 +22,7 @@ sf.model('...', function(self){
     self.text = "from";
 });
 
-sf.lang.add('...', {
+sf.language.add('...', {
     my:{
         test: "Henlo {text} here",
         test_bold: "Henlo {text}, I'm [b:bold] and [u:underlined {text}]",
