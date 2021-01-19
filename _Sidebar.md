@@ -16,7 +16,7 @@
     * Include external template
   * [Space](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Space)
   * [Views (Router)](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Router-or-Views)
-    * [URL](https://github.com/ScarletsFiction/ScarletsFrame/wiki/URL)
+    * [URI](https://github.com/ScarletsFiction/ScarletsFrame/wiki/URL)
     * Static Template
   * [Language](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Language)
     * [Using with Elements](https://github.com/ScarletsFiction/ScarletsFrame/wiki/Language-with-Elements)
