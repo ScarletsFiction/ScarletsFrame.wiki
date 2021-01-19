@@ -3,7 +3,7 @@ This feature is useful for creating your work as distributable model and compone
 ## Creating new namespace
 Usually you will need to write this on local scope with `;(function(){ ... })();` to avoid some variable exposed to global scope.
 ```js
-var myNamespace = new sf.space('my-namespace', {
+var myNamespace = new sf.Space('my-namespace', {
     onCreate:function(elem){
         // Let's insert default template for <sf-space>
         // when this function called, elem is HTMLElement
@@ -59,7 +59,7 @@ Because browser the custom element declaration is limited, every component const
    {{@exec
       var doing = "something";
 
-      // new <comp-name>(<item>, <sf.space>, asScope?)
+      // new <comp-name>(<item>, <sf.Space>, asScope?)
       @return new $CompName(val, myNamespace, true);
    }}
 </div>
