@@ -6,16 +6,16 @@ You can see the [example here](https://1vbdh.csb.app/) and try inspect the eleme
 The view name is optional, if you doesn't give name it will be your real URL path. Instead if you give it the view name, you will get hashtag with the view path.
 
 ```js
-// sf.views(selector, name);
+// sf.Views(selector, name);
 
 // Path as main URL
-var myMain = new sf.views('.my-selector');
+var myMain = new sf.Views('.my-selector');
 
 // Path in hashtag
-var myView = new sf.views('.my-selector', 'first');
+var myView = new sf.Views('.my-selector', 'first');
 
 // Hidden path
-var viewOnly = new sf.views('.my-selector', false);
+var viewOnly = new sf.Views('.my-selector', false);
 ```
 
 ### Specify routes for the view
@@ -35,10 +35,10 @@ myView.addRoute([
       url:'/',
       cache:true, // Keep current page
       on:{
-         coming:function(){
+         coming(){
             console.log('henlo from / route');
          },
-         leaving:function(){
+         leaving(){
             console.log('leaving from / route');
          },
       },
@@ -50,7 +50,7 @@ myView.addRoute([
       path:'/about/:page',
 
       // Callback before routing
-      beforeRoute:function(data){
+      beforeRoute(data){
          this.url = '/about/static/'+data.page+'.html';
       },
 
