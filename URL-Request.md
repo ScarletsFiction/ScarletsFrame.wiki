@@ -99,7 +99,7 @@ sf.request.statusCode = {
 Similar to ajax, this framework give you some shortcut on `sf.dom`.
 
 ```js
-$ = sf.dom;
+$ = sf.$;
 
 $.get(url, data, options, callback);
 $.post(url, data, options, callback);
