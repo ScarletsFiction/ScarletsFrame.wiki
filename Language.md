@@ -1,3 +1,6 @@
+> Warning!<br>
+> Because sf.language does allow you to re-bind the model template, you must make sure that the language isn't being created dynamically by user or untrusted sources.
+
 ## Language / Locale
 There are 2 ways on how to add your language pack:
  - Client side: Import language from the script
