@@ -10,8 +10,8 @@ sf.request('GET', 'http://example.com').then(function(data, statusCode){
   // ...
 });
 
-// You can also use await too and also shortcut from sf.dom
-var $ = sf.dom;
+// You can also use await too and also shortcut from sf.$
+var $ = sf.$;
 async function(){
   let responseJSON = await $.getJSON('url', {data});
 }
@@ -96,7 +96,7 @@ sf.request.statusCode = {
 ```
 
 ## Shortcut
-Similar to ajax, this framework give you some shortcut on `sf.dom`.
+Similar to ajax, this framework give you some shortcut on `sf.$`.
 
 ```js
 $ = sf.$;
