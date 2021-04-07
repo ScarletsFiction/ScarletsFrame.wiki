@@ -1,4 +1,4 @@
-This feature give you simple interface for using `sf.request` for accessing API with your server. [Scarlets](https://github.com/ScarletsFiction/Scarlets) framework are support this feature.
+This feature give you simple interface for using `sf.request` for accessing API with your server.
 
 ## Create new instance
 ```js
@@ -29,7 +29,7 @@ myAPI.request('POST', '/add-user', {name:"Alex"})
     console.log("Got user ID:", data.id);
   });
 ```
-`myAPI.request` will return XMLHttpRequest just like `sf.request`.
+`myAPI.request` will return XMLHttpRequest, you can also use `await` just like using `sf.request`.
 
 ### Shortcut
 > data parameter are optional
