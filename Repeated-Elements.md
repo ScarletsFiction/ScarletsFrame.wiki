@@ -3,6 +3,9 @@ Any element with `sf-each` can be binded with the Array, Object, Map, or Set dat
 <my-elem sf-each="key,val in myMap">
     ...
 </my-elem>
+
+<!-- You can also force the value from the list as the component model with sf-as-scope -->
+<my-elem sf-each="val in myMap" sf-as-scope></my-elem>
 ```
 
 For the example for Array data type, if you `push` or `splice` the array data, then the related element will also being modified. But it's not supported for direct change like `myArr[0] = "new data"` so you need to manually call `.refresh()`. If you're moving the data into a new index/key you should call `.refresh()`.
